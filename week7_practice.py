@@ -1,3 +1,21 @@
+from abc import ABC, abstractmethod
+
+
+class Animal(ABC):
+    @abstractmethod
+    def voice():
+        pass
+    
+    def legs():
+        pass
+
+class Dog(Animal):
+    def legs(self):
+        return "Dog has 4 legs"
+    
+    def voice(self):
+        return "Gaw Gaw"
+
 class Vehicle():
     def __init__(self, brand):
         self.brand = brand
@@ -6,11 +24,18 @@ class Vehicle():
         print(f"Wroom Wroom")
         
 class Engine():
-    def __init__(self, name):
+    def __init__(self, name, category, model):
         self.name = name
+        self.category = category
+        self.model = model
     
     def engine_down(self):
         print("It is sleep time")
+
+class Monitor():
+    def __init__(self, color, size):
+        self.color = color
+        self.size = size
 
 class GPS():
     def __init__(self, long, latt):
@@ -44,10 +69,10 @@ class SportCar(Car):
     def turbi_boot(self):
         print("Started the Turbo Mode")
 
-class Plane(Engine, GPS):
-    def __init__(self, name, long, latt, brand):
-        Engine.__init__(self, name)
-        GPS.__init__(self, long, latt)
+class Plane(Engine, Monitor):
+    def __init__(self, name, category, model, color, size, brand):
+        Engine.__init__(self, name, category, model)
+        Monitor.__init__(self, color, size)
         
         self.brand = brand
 
@@ -67,11 +92,14 @@ try:
 except:
     print("error for motors")"""
     
-c.start_engine()
-m.start_engine()
+# c.start_engine()
+# m.start_engine()
 
-t = SportCar("Ferrari", 2, "S")
-t.turbi_boot()
+# t = SportCar("Ferrari", 2, "S")
+# t.turbi_boot()
 
-p = Plane("LAstocka", 54, 49, "Boying")
-print(p.long, p.lat)
+# p = Plane("LAstocka", 54, 49, "Boying")
+# print(p.long, p.lat)
+
+d = Dog()
+print(d.legs(), d.voice())
