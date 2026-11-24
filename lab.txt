@@ -1,0 +1,6 @@
+Aysel,95
+Kamran,82
+Leyla,abc
+Rəşad
+Nigar,-10
+Tural,77
